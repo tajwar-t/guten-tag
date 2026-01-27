@@ -39,11 +39,4 @@ add_theme_support('custom-logo', array(
     'flex-height' => true,
     'flex-width'  => true,
 ));
-// Register a menu location
-function gt_register_menus() {
-    register_nav_menus(array(
-        'primary' => __('Primary Menu', 'guten-tag'),
-    ));
-}
-add_action('after_setup_theme', 'gt_register_menus');
 ?>
