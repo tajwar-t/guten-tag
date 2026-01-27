@@ -3,7 +3,7 @@
 
 // Enqueue theme styles
 function gt_enqueue_assets() {
-    wp_enqueue_style('gt-style', get_stylesheet_uri(), array(), '1.0');
+    wp_enqueue_style('gt-style', get_stylesheet_uri(), array(), time()); // Cache busting with time()
 }
 add_action('wp_enqueue_scripts', 'gt_enqueue_assets');
 
@@ -33,4 +33,17 @@ add_theme_support('editor-color-palette', array(
         'color' => '#f39c12',
     ),
 ));
+add_theme_support('custom-logo', array(
+    'height'      => 60,
+    'width'       => 200,
+    'flex-height' => true,
+    'flex-width'  => true,
+));
+// Register a menu location
+function gt_register_menus() {
+    register_nav_menus(array(
+        'primary' => __('Primary Menu', 'guten-tag'),
+    ));
+}
+add_action('after_setup_theme', 'gt_register_menus');
 ?>
